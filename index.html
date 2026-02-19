@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header>
+            <h1>Finance<span class="highlight">Flow</span></h1>
+            <p>Master your money with smart tracking.</p>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main>
+            <!-- Summary Cards -->
+            <section class="summary-cards">
+                <div class="card income">
+                    <h3>Total Income</h3>
+                    <p id="total-income">₹0.00</p>
+                </div>
+                <div class="card expense">
+                    <h3>Total Expenses</h3>
+                    <p id="total-expense">₹0.00</p>
+                </div>
+                <div class="card balance">
+                    <h3>Current Balance</h3>
+                    <p id="total-balance">₹0.00</p>
+                </div>
+            </section>
+
+            <!-- Input Form & Chart Area -->
+            <div class="grid-layout">
+                <!-- Transaction Form -->
+                <section class="form-section">
+                    <h2>Add New Transaction</h2>
+                    <form id="transaction-form">
+                        <div class="form-group">
+                            <label for="description">Description</label>
+                            <input type="text" id="description" placeholder="e.g. Salary, Groceries" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="amount">Amount</label>
+                            <input type="number" id="amount" placeholder="0" min="0" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="type">Type</label>
+                            <select id="type" required>
+                                <option value="income">Income (+)</option>
+                                <option value="expense">Expense (-)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" required>
+                                <option value="Salary">Salary</option>
+                                <option value="Food">Food</option>
+                                <option value="Rent">Rent</option>
+                                <option value="Utilities">Utilities</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary">Add Transaction</button>
+                    </form>
+                </section>
+
+                <!-- Visualization -->
+                <section class="chart-section">
+                    <h2>Spending Overview</h2>
+                    <canvas id="expenseChart"></canvas>
+                </section>
+            </div>
+
+            <!-- Transaction History -->
+            <section class="history-section">
+                <h2>Transaction History</h2>
+                <div class="transaction-list-header">
+                    <span>Description</span>
+                    <span>Category</span>
+                    <span>Amount</span>
+                    <span>Action</span>
+                </div>
+                <ul id="transaction-list" class="transaction-list">
+                    <!-- Transactions will be injected here by JS -->
+                </ul>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 FinanceFlow. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
